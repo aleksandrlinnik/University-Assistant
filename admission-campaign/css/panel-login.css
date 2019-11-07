@@ -1,0 +1,54 @@
+.login{
+  background-color: #fff;
+  width: 380px;
+  height: 330px;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 0px auto;
+  margin-top: 100px;
+  transition: 1s;
+}
+
+.login:hover{
+  -webkit-box-shadow: 2px 2px 10px -2px #e467ce;
+  -moz-box-shadow: 2px 2px 10px -2px #e467ce;
+  box-shadow: 2px 2px 10px -2px #e467ce;
+  transition: 1s;
+}
+
+.login > h1{
+  display: block;
+  box-sizing: border-box;
+  margin: 10px;
+  margin-bottom: 40px;
+  font-size: 18px;
+  color: #0aadfe;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.button {
+  width: 150px;
+}
+
+input{
+	width: 335px;
+	font-size: 14px;
+	padding: 6px 6px;
+	border: 1px solid #777;
+	border-radius: 5px;
+	background-position: 10px 10px;
+  background-repeat: no-repeat;
+	background-origin: border-box;
+  padding-left: 35px;
+	margin-bottom: 10px;
+}
+
+.login-input{
+	background-image: url("../images/icon/login.png");
+}
+
+.password-input{
+	background-image: url("../images/icon/password.png");
+}

@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:300');
+
+body{
+  background-color: #f6f9fe;
+  color: #374760;
+  min-width: 960px;
+}
+
+.button {
+  box-sizing: border-box;
+  padding: 10px 15px;
+  color: #1c85fb;
+  border-radius: 50px;
+  border: 1px solid #1c85fb;
+  background-color: #fff;
+  font-size: 16px;
+}
+
+.button:hover{
+  background-color: #1c85fb;
+  animation: button-hover-gradient 3s infinite linear;
+  color: #fff;
+}
+
+@keyframes button-hover-gradient {
+  0% {
+    -webkit-box-shadow: 0px 0px 2px 0px #1887fba3;
+    -moz-box-shadow: 0px 0px 2px 0px #1887fba3;
+    box-shadow: 0px 0px 2px 0px #1887fba3;
+  }
+  50%{
+    -webkit-box-shadow: 0px 0px 20px 0px #1887fba3;
+    -moz-box-shadow: 0px 0px 20px 0px #1887fba3;
+    box-shadow: 0px 0px 20px 0px #1887fba3;
+  }
+  100% {
+    -webkit-box-shadow: 0px 0px 2px 0px #1887fba3;
+    -moz-box-shadow: 0px 0px 2px 0px #1887fba3;
+    box-shadow: 0px 0px 2px 0px #1887fba3;
+  }
+}
+
+h1{
+  font-size: 21px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 20px 0px;
+}
+
+table {
+  width: 100%;
+  box-sizing: border-box;
+  border-spacing: 0px 0px;
+}
+
+th{
+  color: #bfbfbf;
+  height: 50px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid #bfbfbf;
+}
+
+td{
+  padding: 10px 0px;
+  text-align: center;
+}
+
+/*-----------------------------------------------*/
+
+body > top-bar{
+  display: block;
+  position: fixed;
+  width: 100%;
+  height: 80px;
+  background-color: #fff;
+  z-index: 1;
+}
+
+body > top-bar > .logo{
+  float: left;
+  display: block;
+  height: 80px;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 20px;
+  font-size: 18px;
+  color: #0aadfe;
+  border-bottom: 1px solid #f6f9fe;
+  text-align: left;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+body > top-bar > .logo > .service{
+  display: inline-block;
+  margin-top: 7px;
+  color: #e467ce;
+}
+
+body > top-bar > .logo > .name{
+  display: inline-block;
+  margin-top: 7px;
+}
+
+body > top-bar > .search{
+  width: 300px;
+  height: 80px;
+  margin-left: calc((100% -  300px )/2 );
+}
+
+body > top-bar > .search > form > p > input{
+  width: 100%;
+  height: 50px;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 100px;
+  border: #0aadfe 1px solid;
+  margin-top: 13px;
+  color: #0aadfe;
+}
+
+body > top-bar > .login{
+  float: right;
+  display: block;
+  height: 80px;
+  width: 350px;
+  margin-top: -80px;
+  box-sizing: border-box;
+  padding: 13px;
+  font-size: 18px;
+  color: #0aadfe;
+}
+
+body > top-bar > .login > .photo{
+  float: right;
+  width: 54px;
+  height: 54px;
+  border-radius: 100px;
+  border: #0aadfe 1px solid;
+  margin-left: 13px;
+  background-color: #0aadfe;
+  background-position: center;
+  background-size: cover;
+}
+
+body > top-bar > .login > .user-name{
+  text-align: right;
+  margin-top: 15px;
+}
+
+body > left-bar{
+  position: fixed;
+  display: block;
+  float: left;
+  width: 60px;
+  height: calc(100vh - 80px);
+  margin-top: 80px;
+  background-color: #fff;
+}
+
+body > left-bar > menu{
+  display: block;
+  width: 60px;
+  text-align: center;
+}
+
+body > left-bar > menu > .menu-punkt{
+  display: block;
+  width: 60px;
+  height: 50px;
+  margin: 0px 0px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+  padding: 10px;
+  border-right: 1px solid #ffffff00;
+  transition: 1s;
+}
+
+body > left-bar > menu > .menu-punkt:hover{
+  background: linear-gradient(to right, #f6efd200, #f9dff4 70%);
+  border-right: 1px solid #e467ce;
+  transition: 1s;
+}
+
+body > left-bar > menu > a > img{
+  height: 30px;
+}
+
+body > body-content{
+  display: block;
+  width: calc(100% - 60px);
+  margin-left: 60px;
+  box-sizing: border-box;
+  padding: 100px 70px 20px 70px;
+}
+
+body > body-content > .header{
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 40px 0px;
+  text-align: left;
+}
+
+body > body-content > footer{
+  display: block;
+  width: 100%;
+  margin: 20px 0px;
+  text-align: center;
+  vertical-align: bottom;
+
+}
