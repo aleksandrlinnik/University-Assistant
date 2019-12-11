@@ -1,13 +1,20 @@
-<h1>Последние дела</h1>
+<h1><?php echo($lang['index']['module_lastcase_header']); ?></h1>
 <div class="conteiner">
   <div class="block">
     <table border-spacing="0px">
       <tr>
-        <th width="62px"></th><th width="150px">№ дела</th><th>Состояние</th><th>ФИО</th><th>Дата подачи документов</th><th>Форма обучения</th><th>1<sup>й</sup> приоритет</th><th>Дейстрия</th>
+        <th width="62px"></th>
+        <th width="150px"><?php echo($lang['index']['module_lastcase_number']); ?></th>
+        <th><?php echo($lang['index']['module_lastcase_status']); ?></th>
+        <th><?php echo($lang['index']['module_lastcase_name']); ?></th>
+        <th><?php echo($lang['index']['module_lastcase_date']); ?></th>
+        <th><?php echo($lang['index']['module_lastcase_form']); ?></th>
+        <th><?php echo($lang['index']['module_lastcase_1prior']); ?></th>
+        <th><?php echo($lang['index']['module_lastcase_click']); ?></th>
       </tr>
       <?php
         $mysqli->set_charset("utf8");
-        $sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`date`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' GROUP BY `dossier`.`date` DESC LIMIT 10";
+        $sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`added`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' GROUP BY `dossier`.`added` DESC LIMIT 10";
         $result = $mysqli->query($sql);
         while ($row = $result->fetch_assoc()){
           echo('<tr class="tr">
@@ -19,9 +26,9 @@
           echo('</td>
             <td>');
           if($row['status'] == 1)
-            $row['status_name'] = "дело открыто";
+            $row['status_name'] = $lang['index']['module_lastcase_statusname_1'];
           if($row['status'] == 2)
-            $row['status_name'] = "зачислен";
+            $row['status_name'] = $lang['index']['module_lastcase_statusname_2'];
           echo('<div class="');
           echo("status_$row[status]");
           echo('">');
@@ -31,15 +38,15 @@
           echo("$row[surname] $row[name] $row[patronymic]");
           echo('</td>
                         <td>');
-          echo("$row[date]");
+          echo("$row[added]");
           echo('</td>
                         <td>');
           if($row['form_education'] == 1)
-            $row['form_education_name'] = "очная";
+            $row['form_education_name'] = $lang['index']['module_lastcase_formeducation_1'];
           if($row['form_education'] == 2)
-            $row['form_education_name'] = "заочная";
+            $row['form_education_name'] = $lang['index']['module_lastcase_formeducation_2'];
           if($row['form_education'] == 3)
-            $row['form_education_name'] = "очно-заочная";
+            $row['form_education_name'] = $lang['index']['module_lastcase_formeducation_3'];
           echo('<div class="');
           echo("form-education-$row[form_education]");
           echo('">');
@@ -51,7 +58,7 @@
           echo('</td>
                         <td><a href="dossier.php?id=');
           echo("$row[id_dossier]");
-          echo('" class="button">Открыть дело</a></td>
+          echo('" class="button">'.$lang['index']['module_lastcase_button'].'</a></td>
                       </tr>');
         }
         $result->free();

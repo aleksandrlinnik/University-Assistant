@@ -1,11 +1,11 @@
 <top-bar>
   <a href="index.php" class="logo">
     <div class="service">UA:</div>
-    <div class="name">Приемная компания</div>
+    <div class="name"><?php echo($lang['menu']['header_name']); ?></div>
   </a>
   <div class="search">
     <form action="dossier.php" method="get">
-      <p><input value="" placeholder="Введите номер личного дела" type="text" name="id"></p>
+      <p><input value="" placeholder="<?php echo($lang['menu']['search_box']); ?>" type="text" name="id"></p>
     </form>
   </div>
   <a class="login" href="settings.php">

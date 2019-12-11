@@ -1,5 +1,5 @@
 .login{
-  background-color: #fff;
+  background-color: #15181f;
   width: 380px;
   height: 330px;
   padding: 15px;
@@ -10,9 +10,9 @@
 }
 
 .login:hover{
-  -webkit-box-shadow: 2px 2px 10px -2px #e467ce;
-  -moz-box-shadow: 2px 2px 10px -2px #e467ce;
-  box-shadow: 2px 2px 10px -2px #e467ce;
+  -webkit-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
   transition: 1s;
 }
 
@@ -36,19 +36,21 @@ input{
 	width: 335px;
 	font-size: 14px;
 	padding: 6px 6px;
-	border: 1px solid #777;
+	border: 1px solid #fff;
 	border-radius: 5px;
 	background-position: 10px 10px;
   background-repeat: no-repeat;
 	background-origin: border-box;
   padding-left: 35px;
 	margin-bottom: 10px;
+  background-color: #15181f;
+  color: #fff;
 }
 
 .login-input{
-	background-image: url("../images/icon/login.png");
+	background-image: url("/admission-campaign/images/icon/login.png");
 }
 
 .password-input{
-	background-image: url("../images/icon/password.png");
+	background-image: url("/admission-campaign/images/icon/password.png");
 }

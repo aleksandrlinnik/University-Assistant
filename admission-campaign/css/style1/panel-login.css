@@ -1,0 +1,55 @@
+.login{
+  background-color: #fff;
+  width: 380px;
+  height: 330px;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 0px auto;
+  margin-top: 100px;
+  transition: 1s;
+}
+
+.login:hover{
+  -webkit-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  transition: 1s;
+}
+
+.login > h1{
+  display: block;
+  box-sizing: border-box;
+  margin: 10px;
+  margin-bottom: 40px;
+  font-size: 18px;
+  color: #0aadfe;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.button {
+  width: 150px;
+  background-color: #fff;
+}
+
+input{
+	width: 335px;
+	font-size: 14px;
+	padding: 6px 6px;
+	border: 1px solid #777;
+	border-radius: 5px;
+	background-position: 10px 10px;
+  background-repeat: no-repeat;
+	background-origin: border-box;
+  padding-left: 35px;
+	margin-bottom: 10px;
+}
+
+.login-input{
+	background-image: url("/admission-campaign/images/icon/login.png");
+}
+
+.password-input{
+	background-image: url("/admission-campaign/images/icon/password.png");
+}

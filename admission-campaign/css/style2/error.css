@@ -1,0 +1,11 @@
+.number{
+  font-size: 180px;
+  color: #e467ce;
+  text-align: center;
+}
+
+.text-error{
+  font-size: 48px;
+  color: #0aadfe;
+  text-align: center;
+}

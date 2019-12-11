@@ -1,0 +1,114 @@
+body-content > .block > .personal-data{
+
+}
+
+body-content > .block > .personal-data > .img{
+  float: left;
+  width: 160px;
+  height: 211px;
+  border: 1px #000 solid;
+  background-position: center;
+  background-size: cover;
+  margin-bottom: 10px;
+}
+
+body-content > .block > .personal-data > .info{
+  float: right;
+  width: calc( 100% - 180px );
+  text-align: left;
+}
+
+body-content > .block > .personal-data > .info > .name{
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+body-content > .block > .personal-data > .info > .button{
+  margin: 20px 0;
+  width: 100%;
+}
+
+body-content > .special{
+  text-align: center;
+  vertical-align: top;
+}
+
+body-content > .special > .special{
+  display: inline-block;
+  width: 200px;
+  height: 200px;
+  border-radius: 10px;
+  margin: 20px;
+  background-color: #15181f;
+  box-sizing: border-box;
+  padding: 20px;
+  text-align: center;
+}
+
+body-content > .special > .special:hover{
+  -webkit-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  transition: 1s;
+}
+
+body-content > .special > .special > .name{
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 70px;
+  color: #e467ce;
+  display: inline-block;
+  margin: 12px 0;
+}
+
+body-content > .block > .warning{
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  background-size: cover;
+}
+
+body-content > .block > .text-warning{
+  margin: 20px 0;
+  text-transform: uppercase;
+  font-size: 26px;
+  color: red;
+  text-align: center;
+}
+
+body-content > .block > .text{
+  text-align: center;
+}
+
+.button-open{
+  width: 100%;
+  margin: 10px 0;
+}
+
+.button{
+  margin: 10px;
+}
+
+select {
+    width: 100%;
+    height: 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #aaaaaa;
+    padding: 0px 5px;
+    color: #fff;
+    background-color: #15181f;
+}
+
+input[type='text'], input[type='email'], input[type='date'], input[type='number'] {
+  width: calc(100% - 12px);
+  height: 30px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #aaaaaa;
+  padding: 0px 5px;
+  color: #fff;
+  background-color: #15181f;
+}

@@ -3,7 +3,10 @@
   <div class="block">
     <table border-spacing="0px">
       <tr>
-        <th width="62px"></th><th>ФИО</th><th>Дата подачи документов</th><th>Дейстрия</th>
+        <th width="62px"></th>
+        <th>ФИО</th>
+        <th>Дата внесения информации</th>
+        <th>Действия</th>
       </tr>
       <?php
         $mysqli->set_charset("utf8");

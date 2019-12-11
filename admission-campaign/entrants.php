@@ -14,6 +14,13 @@ if($id == "error-user"){
 	header("Location: panel-login.php");
 }
 
+require_once "scripts/lang/$_COOKIE[UA_AC_lang].php";
+
+if($_COOKIE[UA_AC_style] != ""){
+	$style = $_COOKIE[UA_AC_style];
+}else{
+	$style = "1";
+}
 
 $photo = "$serverURL/server/avatar/$id-photo.png";
 $name = file_get_contents("$serverURL/admission-campaign/scripts/user_data.php?id=$id&token=$token&data=name");
@@ -43,15 +50,15 @@ $list=--$page*$quantity;
 $result2->free();
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?php echo($_COOKIE['UA_AC_lang']); ?>">
   <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="css/restart.css">
-    <link rel="stylesheet" href="css/decor.css">
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/dossiers.css">
+    <link rel="stylesheet" href="css/<?php echo("style$style");  ?>/decor.css">
+    <link rel="stylesheet" href="css/<?php echo("style$style");  ?>/global.css">
+    <link rel="stylesheet" href="css/<?php echo("style$style");  ?>/dossiers.css">
     <link rel="shortcut icon" href="images/favicon.png" type="image/png">
-    <title>Абитуриенты - Панель управления - UA.Приемная компания</title>
+    <title><?php echo($lang['entrants']['title']); ?></title>
   </head>
   <body>
     <?php
@@ -59,20 +66,27 @@ $result2->free();
 			require_once 'modules/global-left_bar.php';
 		?>
     <body-content>
-			<div class="header">Поиск  по абитуриентам</div>
-			<form action="entrants.php" method="get">
-				<p><input value="<?php echo($search_surname); ?>" placeholder="Введите фамилию для поиска" type="text" name="surname"></p>
-			</form>
-			<form action="entrants.php" method="get">
-				<p><input value="<?php echo($search_INN); ?>" placeholder="Введите ИНН для поиска" type="text" name="INN"></p>
-			</form>
-			<hr>
-      <div class="header" style="display: inline-block;">Абитуриенты</div>
-			<a href="add-entrant.php" class="button" style="display: inline-block;">Добавить абитуриента</a>
-
+			<div class="header"><?php echo($lang['entrants']['header_search']); ?></div>
+			<div class="block">
+				<form action="entrants.php" method="get">
+					<p><input value="<?php echo($search_surname); ?>" placeholder="<?php echo($lang['entrants']['header_search_box_surname']); ?>" type="text" name="surname"></p>
+				</form>
+				<form action="entrants.php" method="get">
+					<p><input value="<?php echo($search_INN); ?>" placeholder="<?php echo($lang['entrants']['header_search_box_INN']); ?>" type="text" name="INN"></p>
+				</form>
+			</div>
+      <div class="header" style="display: inline-block;"><?php echo($lang['entrants']['header_entrants']); ?></div>
+			<a href="add-entrant.php" class="button" style="display: inline-block;"><?php echo($lang['entrants']['header_entrants_add']); ?></a>
+			<div class="block">
 				<table border-spacing="0px">
 		      <tr>
-		        <th width="62px"></th><th>ФИО</th><th>Дата рождения</th><th>ИНН</th><th>Дата подачи документов</th><th>Статус</th><th>Дейстрия</th>
+		        <th width="62px"></th>
+						<th><?php echo($lang['entrants']['header_entrants_name']); ?></th>
+						<th><?php echo($lang['entrants']['header_entrants_date']); ?></th>
+						<th><?php echo($lang['entrants']['header_entrants_inn']); ?></th>
+						<th><?php echo($lang['entrants']['header_entrants_added']); ?></th>
+						<th><?php echo($lang['entrants']['header_entrants_status']); ?></th>
+						<th><?php echo($lang['entrants']['header_entrants_click']); ?></th>
 		      </tr>
 		      <?php
 
@@ -103,9 +117,9 @@ $result2->free();
 							echo('</td>
 		                        <td>');
 							if($row['status'] == 1)
-								$row['status_name'] = "информация проверена";
+								$row['status_name'] = $lang['entrants']['header_entrants_status_1'];
 							if($row['status'] == 0)
-								$row['status_name'] = "информация не проверена";
+								$row['status_name'] = $lang['entrants']['header_entrants_status_0'];
 							echo('<div class="');
 			        echo("form-education-$row[status]");
 			        echo('">');
@@ -113,13 +127,14 @@ $result2->free();
 			        echo('</div></td>
 		                        <td><a href="entrant.php?id=');
 		          echo("$row[id]");
-		          echo('" class="button">Открыть данные</a></td>
+		          echo('" class="button">'.$lang['entrants']['header_entrants_open'].'</a></td>
 		                                    </tr>');
 		        }
 		        $result->free();
 		      ?>
 
 		    </table>
+			</div>
 				<?php
 					echo('<div class="pages">');
 					$page1 = $page + 1;
@@ -143,9 +158,7 @@ $result2->free();
 					}
 					echo('</div>');
 				?>
-      <footer>
-        Проект "UA: Приемная компания", 2018-<?php echo date ("Y"); ?> г. Все права защищены.
-      </footer>
+      <?php require_once 'modules/global-footer.php'; ?>
     </body-content>
     <div id="hellopreloader"><div id="hellopreloader_preload"></div></div>
     <script type="text/javascript">var hellopreloader = document.getElementById("hellopreloader_preload");function fadeOutnojquery(el){el.style.opacity = 1;var interhellopreloader = setInterval(function(){el.style.opacity = el.style.opacity - 0.05;if (el.style.opacity <=0.05){ clearInterval(interhellopreloader);hellopreloader.style.display = "none";}},16);}window.onload = function(){setTimeout(function(){fadeOutnojquery(hellopreloader);},0);};</script>

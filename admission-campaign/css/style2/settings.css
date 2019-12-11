@@ -1,0 +1,97 @@
+.tarifplans{
+  width: 100%;
+  height: 350px;
+  background-color: #e467ce;
+  border-radius: 10px;
+}
+
+.tarifplans > .ed{
+  width: 100%;
+  height: 350px;
+  background-color: #0aadfe;
+  border-radius: 10px;
+  -webkit-box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+}
+
+.tarifplans > .ed > .photo-ed{
+  float: left;
+  width: 50%;
+  height: 350px;
+  background-position: center;
+  background-size: cover;
+  border-radius: 10px 0 0 10px;
+}
+
+.tarifplans > .ed > .photo-ed > .gradient-ed{
+  width: 100%;
+  height: 350px;
+  background: linear-gradient(to right, #f6efd200 80%, #0aadfe);
+}
+
+.tarifplans > .ed > .info-ed{
+  float: right;
+  width: 50%;
+  height: 350px;
+  color: #fff;
+  box-sizing: border-box;
+  padding: 40px;
+}
+
+.tarifplans > .ed > .info-ed > .name-ed{
+  font-size: 21px;
+  border-bottom: 1px solid #fff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.tarifplans > .ed > .info-ed > .setting-ed{
+  margin: 20px auto;
+  width: 100%;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.tarifplans > .ed > .info-ed > .setting-ed:hover{
+  border: 1px solid #e467ce;
+  background-color: #e467ce;
+  -webkit-box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+}
+
+.photo-profile {
+  float: left;
+  width: 200px;
+  height: 200px;
+  background-color: #0aadfe;
+  background-position: center;
+  background-size: cover;
+  border-radius: 100%;
+}
+
+.info-profile {
+  float: right;
+  width: calc( 100% - 250px );
+  height: 200px;
+  text-align: left;
+}
+
+.info-profile > .name{
+  font-size: 21px;
+  border-bottom: 1px solid #fff;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+select {
+    width: 100%;
+    height: 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #aaaaaa;
+    padding: 0px 5px;
+    background-color: #15181f;
+    color: #fff;
+}

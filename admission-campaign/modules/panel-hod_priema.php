@@ -1,4 +1,4 @@
-<h1>Ход приема</h1>
+<h1><?php echo($lang['index']['module_hodpriemma_header']); ?></h1>
 <div class="conteiner">
   <?php
     $mysqli->set_charset("utf8");
@@ -29,7 +29,7 @@
       $mysqli1->close();
 
       if($real != 0)
-        $proc = (100 * $real) / $row['budgetary place'];
+        $proc = (100 * $real) / $row['budgetary-place'];
       else
         $proc = 0;
       $proc = round($proc, 2);
@@ -41,8 +41,8 @@
       <div class="real">');
       echo($real);
       echo('</div>
-        <div class="fact">из ');
-      echo($row['budgetary place']);
+        <div class="fact">'.$lang['index']['module_hodpriemma_iz'].' ');
+      echo($row['budgetary-place']);
       echo('</div>
         <div class="proc-all">
           <div class="proc" style="width:');

@@ -14,6 +14,13 @@ if($id == "error-user"){
 	header("Location: panel-login.php");
 }
 
+require_once "scripts/lang/$_COOKIE[UA_AC_lang].php";
+
+if($_COOKIE[UA_AC_style] != ""){
+	$style = $_COOKIE[UA_AC_style];
+}else{
+	$style = "1";
+}
 
 $photo = "$serverURL/server/avatar/$id-photo.png";
 $name = file_get_contents("$serverURL/admission-campaign/scripts/user_data.php?id=$id&token=$token&data=name");
@@ -43,15 +50,15 @@ $list=--$page*$quantity;
 $result2->free();
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<?php echo($_COOKIE['UA_AC_lang']); ?>">
   <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="css/restart.css">
-    <link rel="stylesheet" href="css/decor.css">
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/dossiers.css">
+    <link rel="stylesheet" href="css/<?php echo("style$style");  ?>/decor.css">
+    <link rel="stylesheet" href="css/<?php echo("style$style");  ?>/global.css">
+    <link rel="stylesheet" href="css/<?php echo("style$style");  ?>/dossiers.css">
     <link rel="shortcut icon" href="images/favicon.png" type="image/png">
-    <title>Зарегистрированные дела - Панель управления - UA.Приемная компания</title>
+    <title><?php echo($lang['dossiers']['title']); ?></title>
   </head>
   <body>
     <?php
@@ -59,29 +66,37 @@ $result2->free();
 			require_once 'modules/global-left_bar.php';
 		?>
     <body-content>
-			<div class="header">Поиск по делам</div>
-			<form action="dossiers.php" method="get">
-				<p><input value="<?php echo($search_surname); ?>" placeholder="Введите фамилию для поиска по личным делам" type="text" name="surname"></p>
-			</form>
-			<form action="dossiers.php" method="get">
-				<p><input value="<?php echo($search_INN); ?>" placeholder="Введите ИНН для поиска по личным делам" type="text" name="INN"></p>
-			</form>
-			<hr>
-      <div class="header" style="display: inline-block;">Зарегистрированные дела</div>
-			<a href="add-dossier.php" class="button" style="display: inline-block;">Добавить дело</a>
-
+			<div class="header"><?php echo($lang['dossiers']['header_search']); ?></div>
+			<div class="block">
+				<form action="dossiers.php" method="get">
+					<p><input value="<?php echo($search_surname); ?>" placeholder="<?php echo($lang['dossiers']['surname_box']); ?>" type="text" name="surname"></p>
+				</form>
+				<form action="dossiers.php" method="get">
+					<p><input value="<?php echo($search_INN); ?>" placeholder="<?php echo($lang['dossiers']['INN_box']); ?>" type="text" name="INN"></p>
+				</form>
+			</div>
+      <div class="header" style="display: inline-block;"><?php echo($lang['dossiers']['header_dossier']); ?></div>
+			<a href="add-dossier.php" class="button" style="display: inline-block;"><?php echo($lang['dossiers']['add_dossier']); ?></a>
+			<div class="block">
 				<table border-spacing="0px">
 		      <tr>
-		        <th width="62px"></th><th width="150px">№ дела</th><th>Состояние</th><th>ФИО</th><th>Дата подачи документов</th><th>Форма обучения</th><th>1<sup>й</sup> приоритет</th><th>Дейстрия</th>
+		        <th width="62px"></th>
+						<th width="150px"><?php echo($lang['index']['module_lastcase_number']); ?></th>
+						<th><?php echo($lang['index']['module_lastcase_status']); ?></th>
+						<th><?php echo($lang['index']['module_lastcase_name']); ?></th>
+						<th><?php echo($lang['index']['module_lastcase_date']); ?></th>
+						<th><?php echo($lang['index']['module_lastcase_form']); ?></th>
+						<th><?php echo($lang['index']['module_lastcase_1prior']); ?></th>
+						<th><?php echo($lang['index']['module_lastcase_click']); ?></th>
 		      </tr>
 		      <?php
 
 						if($search_INN == "" AND $search_surname == "")
-							$sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`date`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' GROUP BY `dossier`.`date` DESC LIMIT $quantity OFFSET $list;";
-						if($search_INN != "" AND $search_surname != "")
-							$sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`date`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' AND `ac-entrants`.`surname` = '$search_surname' AND `ac-entrants`.`INN` = $search_INN GROUP BY `dossier`.`date` DESC LIMIT $quantity OFFSET $list;";
+							$sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`added`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' GROUP BY `dossier`.`added` DESC LIMIT $quantity OFFSET $list;";
+						if($search_INN != "" AND $search_surname == "")
+							$sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`added`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' AND `ac-entrants`.`INN` = $search_INN GROUP BY `dossier`.`added` DESC LIMIT $quantity OFFSET $list;";
 						if($search_INN == "" AND $search_surname != "")
-							$sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`date`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' AND `ac-entrants`.`surname` = '$search_surname' GROUP BY `dossier`.`date` DESC LIMIT $quantity OFFSET $list;";
+							$sql = "SELECT `dossier`.`id` AS `id_dossier`, `ac-entrants`.`id` AS `id_ac_entrants`, `dossier`.`form_education`, `dossier`.`status`, `dossier`.`educational_institution`, `ac-entrants`.`surname`, `ac-entrants`.`name`, `ac-entrants`.`patronymic`, `dossier`.`added`, `dossier`.`1_prioritet` FROM `ac-entrants` INNER JOIN `dossier` ON `ac-entrants`.`id` = `dossier`.`ac-entrants` AND `dossier`.`educational_institution` = $educational_institution AND `dossier`.`status` != '0' AND `ac-entrants`.`surname` = '$search_surname' GROUP BY `dossier`.`added` DESC LIMIT $quantity OFFSET $list;";
 
 						$result = $mysqli->query($sql);
 		        while ($row = $result->fetch_assoc()){
@@ -94,9 +109,9 @@ $result2->free();
 		          echo('</td>
 		            <td>');
 							if($row['status'] == 1)
-			            $row['status_name'] = "дело открыто";
+			            $row['status_name'] = $lang['index']['module_lastcase_statusname_1'];
 			        if($row['status'] == 2)
-			            $row['status_name'] = "зачислен";
+			            $row['status_name'] = $lang['index']['module_lastcase_statusname_2'];
 			        echo('<div class="');
 			        echo("status_$row[status]");
 			        echo('">');
@@ -106,15 +121,15 @@ $result2->free();
 		          echo("$row[surname] $row[name] $row[patronymic]");
 		          echo('</td>
 		                        <td>');
-		          echo("$row[date]");
+		          echo("$row[added]");
 		          echo('</td>
 		                        <td>');
 		          if($row['form_education'] == 1)
-		            $row['form_education_name'] = "очная";
+		            $row['form_education_name'] = $lang['index']['module_lastcase_formeducation_1'];
 		          if($row['form_education'] == 2)
-		            $row['form_education_name'] = "заочная";
+		            $row['form_education_name'] = $lang['index']['module_lastcase_formeducation_2'];
 		          if($row['form_education'] == 3)
-		            $row['form_education_name'] = "очно-заочная";
+		            $row['form_education_name'] = $lang['index']['module_lastcase_formeducation_3'];
 		          echo('<div class="');
 		          echo("form-education-$row[form_education]");
 		          echo('">');
@@ -126,13 +141,14 @@ $result2->free();
 		          echo('</td>
 		                        <td><a href="dossier.php?id=');
 		          echo("$row[id_dossier]");
-		          echo('" class="button">Открыть дело</a></td>
+		          echo('" class="button">'.$lang['index']['module_lastcase_button'].'</a></td>
 		                      </tr>');
 		        }
 		        $result->free();
 		      ?>
 
 		    </table>
+			</div>
 				<?php
 					echo('<div class="pages">');
 					$page1 = $page + 1;
@@ -156,9 +172,7 @@ $result2->free();
 					}
 					echo('</div>');
 				?>
-      <footer>
-        Проект "UA: Приемная компания", 2018-<?php echo date ("Y"); ?> г. Все права защищены.
-      </footer>
+      <?php require_once 'modules/global-footer.php'; ?>
     </body-content>
     <div id="hellopreloader"><div id="hellopreloader_preload"></div></div>
     <script type="text/javascript">var hellopreloader = document.getElementById("hellopreloader_preload");function fadeOutnojquery(el){el.style.opacity = 1;var interhellopreloader = setInterval(function(){el.style.opacity = el.style.opacity - 0.05;if (el.style.opacity <=0.05){ clearInterval(interhellopreloader);hellopreloader.style.display = "none";}},16);}window.onload = function(){setTimeout(function(){fadeOutnojquery(hellopreloader);},0);};</script>
