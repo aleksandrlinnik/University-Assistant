@@ -29,7 +29,7 @@
       $mysqli1->close();
 
       if($real != 0)
-        $proc = (100 * $real) / $row['budgetary-place'];
+        $proc = (100 * $real) / $row['budgetary_place'];
       else
         $proc = 0;
       $proc = round($proc, 2);
@@ -42,7 +42,7 @@
       echo($real);
       echo('</div>
         <div class="fact">'.$lang['index']['module_hodpriemma_iz'].' ');
-      echo($row['budgetary-place']);
+      echo($row['budgetary_place']);
       echo('</div>
         <div class="proc-all">
           <div class="proc" style="width:');

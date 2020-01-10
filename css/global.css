@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:300&display=swap');
+
+body{
+  background-color: #fff;
+  color: #000;
+  min-width: 960px;
+  font-size: 16px;
+}
+
+.button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 10px 15px;
+  color: #1c85fb;
+  border-radius: 50px;
+  border: 1px solid #1c85fb;
+  font-size: 16px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.button:hover{
+  -webkit-box-shadow: 0 14px 28px rgba(28,133,251,0.25), 0 10px 10px rgba(28,133,251,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(28,133,251,0.25), 0 10px 10px rgba(28,133,251,0.22);
+  box-shadow: 0 14px 28px rgba(28,133,251,0.25), 0 10px 10px rgba(28,133,251,0.22);
+  background-color: #1c85fb;
+  color: #fff;
+}
+
+.block{
+  width: 100%;
+  background-color: #fff;
+  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 20px 0px;
+  transition: 1s;
+  vertical-align: baseline;
+  text-align: center;
+}
+
+.block:hover{
+  -webkit-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  -moz-box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+  box-shadow: 0 14px 28px rgba(228,103,206,0.25), 0 10px 10px rgba(228,103,206,0.22);
+}
+
+h1{
+  font-size: 21px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 20px 0px;
+}
+
+table {
+  width: 100%;
+  box-sizing: border-box;
+  border-spacing: 0px 0px;
+}
+
+th{
+  color: #bfbfbf;
+  height: 50px;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid #bfbfbf;
+}
+
+td{
+  padding: 10px 0px;
+  text-align: center;
+}
+
+/*-----------------------------------------------*/
+
+body > menu{
+  background-color: #fff;
+  width: 100%;
+  height: 80px;
+  position: fixed;
+  z-index: 10000!important;
+}
+
+body > menu > .logo{
+  display: inline-block;
+  width: 260px;
+  height: 80px;
+  box-sizing: border-box;
+  padding: 28px 20px;
+  font-size: 18px;
+  color: #e467ce;
+  text-align: left;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: 0.7s;
+  animation: logo-gradient 5s infinite alternate-reverse;
+}
+
+@keyframes logo-gradient {
+  0% {
+    color: #e467ce;
+  }
+  100% {
+    color: #1c85fb;
+  }
+}
+
+/*body > menu > .logo:hover{
+  color: #1c85fb;
+}*/
+
+body > menu > .menu{
+  display: inline-block;
+  width: calc( 100% - 269px);
+  box-sizing: border-box;
+  padding: 0 20px;
+  text-align: right;
+}
+
+body > menu > .menu > .li{
+  color: #e467ce;
+  display: inline-block;
+  margin: 0 20px;
+  border-bottom: 3px #ffffff00 solid;
+  transition: 0.5s;
+}
+
+body > menu > .menu > .li:hover{
+  color: #1c85fb;
+  border-bottom: 3px #1c85fb solid;
+}
+
+body > body-content {
+  display: block;
+  width: calc(100% - 100px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 140px 70px 20px 70px;
+  text-align: justify;
+}
+
+body > footer{
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px;
+  text-align: center;
+}

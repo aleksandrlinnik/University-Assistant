@@ -103,7 +103,7 @@ $result->free();
   <body>
 		<div style="text-align: center; font-size: 32px; text-transform: uppercase; margin-bottom: 45px;"><b><?php echo("Личное дело № <u>$search_id</u>"); ?></b></div>
 		<div style="float: left;">
-			<div style="<?php echo($background); ?>; width: 135px; height: 180px; border: 1px #000 solid; background-position: center; background-size: cover; margin-bottom: 10px;"></div>
+			<div style="<?php echo($background); ?>; width: 135px; height: 180px; background-position: center; background-size: cover; margin-bottom: 10px;"><div style="width: 75px; height: 75px; border-top: 1px #000 solid; border-left: 1px #000 solid;"></div></div>
 		</div>
 		<div style="float: right; text-align: left; font-size: 18px; width: calc( 100% - 150px );">
 			<?php

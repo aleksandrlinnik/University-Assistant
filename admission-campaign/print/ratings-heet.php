@@ -70,7 +70,7 @@ $result->free();
 		</style>
   </head>
   <body>
-		<div style="<?php echo($background); ?>; width: 135px; height: 180px; border: 1px #000 solid; background-position: center; background-size: cover; margin-bottom: 40px;"></div>
+		<div style="<?php echo($background); ?>; width: 135px; height: 180px; background-position: center; background-size: cover; margin-bottom: 40px;"><div style="width: 75px; height: 75px; border-top: 1px #000 solid; border-left: 1px #000 solid;"></div></div>
 		<div style="text-align:center; font-size: 18px;"><?php echo file_get_contents("$serverURL/admission-campaign/scripts/table_data.php?table=educational_institution&data=full_name&box=id&id=$educational_institution"); ?></div>
 		<div style="font-size: 18px;"><?php echo("<br>Форма обучения: ");if($row['form_education'] == 1)	echo("<u>очная</u>"); if($row['form_education'] == 2) echo("<u>заочная</u>");	if($row['form_education'] == 3)	echo("<u>очно-заочная</u>");?></div><br><br>
 

@@ -242,6 +242,19 @@
   $lang['rating-lists']['header'] = "Рейтинговые списки";
   $lang['rating-lists']['table-text'] = "Рейтинговый список по специальности:";
 
+  $lang['rating-list']['title'] = "Рейтинговый список - Панель управления - $project_name";
+  $lang['rating-list']['header-1'] = "Конкурсный отбор";
+  $lang['rating-list']['header-2'] = "Вне конкурсного отбора";
+  $lang['rating-list']['no'] = "Не прошедшие по даннной специальности";
+  $lang['rating-list']['click'] = "Открыть дело";
+  $lang['rating-list']['table-name'] = "ФИО";
+  $lang['rating-list']['table-sr_obr'] = "Балл аттестата";
+  $lang['rating-list']['table-prof'] = "Балл по профильному предмету";
+  $lang['rating-list']['table-rus'] = "Балл по русскому языку";
+  $lang['rating-list']['table-dop'] = "Дополнительный балл";
+  $lang['rating-list']['table-sum'] = "Рейтинговый балл";
+  $lang['rating-list']['table-click'] = "Действия";
+
   $lang['settings']['title'] = "Параметры - Панель управления - $project_name";
   $lang['settings']['ed-tar'] = "Тариф:";
   $lang['settings']['ed-activ'] = "Активен до:";
